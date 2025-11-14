@@ -58,7 +58,6 @@ app.get("/apps", async (req, res) => {
       order = "desc",
       title = "",
     } = req.query;
-    console.log(title);
 
     const searchQuery = title
       ? { title: { $regex: title, $options: "i" } }
@@ -80,7 +79,7 @@ app.get("/apps", async (req, res) => {
         rating: 0,
       })
       .toArray();
-    const count = await appsCollection.countDocuments();
+    const count = await appsCollection.countDocuments(searchQuery);
     res.send({ apps, total: count });
   } catch (error) {
     console.log(error);
